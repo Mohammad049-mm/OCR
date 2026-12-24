@@ -1,0 +1,12 @@
+[package]
+name = "gnome-ocr-app"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+gtk = { version = "0.9", package = "gtk4", features = ["v4_12"] }
+adw = { version = "0.7", package = "libadwaita", features = ["v1_4"] }
+leptess = "0.14"
+poppler-rs = "0.24"
+cairo-rs = { version = "0.20", features = ["png"] }
+async-channel = "2.5.0"
