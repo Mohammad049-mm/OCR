@@ -10,3 +10,4 @@ leptess = "0.14"
 poppler-rs = "0.24"
 cairo-rs = { version = "0.20", features = ["png"] }
 async-channel = "2.5.0"
+image = "0.25.10"

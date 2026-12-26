@@ -165,7 +165,7 @@ fn build_ui(app: &Application) {
                 1 => "ara".to_string(),
                 2 => "deu".to_string(),
                 3 => "eng".to_string(),
-                _ => "ara+deu+eng".to_string(),
+                _ => "deu+eng".to_string(),
             }
         }
     };
@@ -227,7 +227,8 @@ fn build_ui(app: &Application) {
         let current_path = current_path.clone();
         let process_file = process_file.clone();
         lang_dropdown.connect_selected_notify(move |_| {
-            if let Some(path) = current_path.borrow().clone() {
+            let path = current_path.borrow().clone();
+            if let Some(path) = path {
                 process_file(path);
             }
         });
@@ -421,8 +422,30 @@ fn run_ocr(path: &Path, lang: &str) -> String {
         }
         full_text
     } else {
-        if let Err(e) = lt.set_image(path) {
-            return format!("Bild konnte nicht geladen werden: {e}");
+        let loaded = if let Ok(img) = image::open(path) {
+            use image::GenericImageView;
+            let (w, h) = img.dimensions();
+            let gray = img.grayscale();
+            let processed = if w < 2500 {
+                gray.resize(w * 2, h * 2, image::imageops::FilterType::Lanczos3)
+            } else {
+                gray
+            };
+            let mut png_buf = Vec::new();
+            if processed
+                .write_to(&mut std::io::Cursor::new(&mut png_buf), image::ImageFormat::Png)
+                .is_ok()
+            {
+                lt.set_image_from_mem(&png_buf).is_ok()
+            } else {
+                lt.set_image(path).is_ok()
+            }
+        } else {
+            lt.set_image(path).is_ok()
+        };
+
+        if !loaded {
+            return "Bild konnte nicht geladen werden".to_string();
         }
         lt.set_source_resolution(300);
         lt.get_utf8_text()
