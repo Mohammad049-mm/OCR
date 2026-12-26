@@ -23,18 +23,7 @@ sudo dnf install rust cargo gtk4-devel libadwaita-devel \
 sudo apt install rustc cargo libgtk-4-dev libadwaita-1-dev \
   tesseract-ocr libtesseract-dev tesseract-ocr-ara tesseract-ocr-deu tesseract-ocr-eng \
   libpoppler-glib-dev libclang-dev
-```
-### Systemabhängigkeiten installieren
 
-**Fedora:**
-```bash
-sudo dnf install rust cargo gtk4-devel libadwaita-devel pkgconf-pkg-config \
-  tesseract tesseract-devel tesseract-langpack-ara tesseract-langpack-deu tesseract-langpack-eng \
-  poppler-glib-devel clang-devel
-```
-
-**Ubuntu / Debian:**
-```bash
 sudo apt update && sudo apt install -y build-essential pkg-config clang libclang-dev \
   libgtk-4-dev libadwaita-1-dev libpoppler-glib-dev \
   tesseract-ocr libtesseract-dev tesseract-ocr-ara tesseract-ocr-deu tesseract-ocr-eng
