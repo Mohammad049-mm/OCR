@@ -2,8 +2,8 @@
 Name=OCR
 Comment=Texterkennung für Arabisch, Deutsch und Englisch
 Exec=gnome-ocr-app
-Icon=org.example.Ocr
+Icon=Ocr
 Terminal=false
 Type=Application
 Categories=Utility;Office;
-StartupWMClass=org.example.Ocr
+StartupWMClass=Ocr
